@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Celestial Voyager - AI-Driven Exploration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#290067",
+                        "surface-tint": "#99f7ff",
+                        "surface-container": "#171a1f",
+                        "on-surface-variant": "#aaabb0",
+                        "primary-dim": "#00e2ee",
+                        "error": "#ff716c",
+                        "on-tertiary-fixed-variant": "#004a5c",
+                        "on-error-container": "#ffa8a3",
+                        "secondary-fixed": "#dac9ff",
+                        "secondary": "#ac89ff",
+                        "inverse-surface": "#f9f9ff",
+                        "inverse-primary": "#006a70",
+                        "on-secondary-fixed-variant": "#6300e2",
+                        "on-tertiary": "#004a5d",
+                        "surface": "#0c0e12",
+                        "surface-dim": "#0c0e12",
+                        "secondary-fixed-dim": "#ceb9ff",
+                        "primary-container": "#00f1fe",
+                        "on-primary-fixed-variant": "#006065",
+                        "on-background": "#f6f6fc",
+                        "surface-container-highest": "#23262c",
+                        "primary-fixed": "#00f1fe",
+                        "on-tertiary-fixed": "#002a35",
+                        "error-dim": "#d7383b",
+                        "tertiary-dim": "#00c0ea",
+                        "on-surface": "#f6f6fc",
+                        "tertiary-fixed-dim": "#00c0ea",
+                        "on-primary": "#005f64",
+                        "tertiary-container": "#00cffc",
+                        "outline": "#74757a",
+                        "surface-bright": "#292c33",
+                        "secondary-container": "#7000ff",
+                        "surface-container-low": "#111318",
+                        "on-tertiary-container": "#004050",
+                        "on-error": "#490006",
+                        "outline-variant": "#46484d",
+                        "primary-fixed-dim": "#00e2ee",
+                        "on-primary-container": "#00555a",
+                        "on-primary-fixed": "#004145",
+                        "primary": "#99f7ff",
+                        "tertiary": "#69daff",
+                        "background": "#0c0e12",
+                        "tertiary-fixed": "#00cffc",
+                        "on-secondary-fixed": "#41009a",
+                        "on-secondary-container": "#f8f1ff",
+                        "surface-container-high": "#1d2025",
+                        "error-container": "#9f0519",
+                        "secondary-dim": "#874cff",
+                        "surface-container-lowest": "#000000",
+                        "surface-variant": "#23262c",
+                        "inverse-on-surface": "#53555a"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0c0e12;
+            color: #f6f6fc;
+            overflow-x: hidden;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 20% 30%, rgba(153, 247, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(172, 137, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(105, 218, 255, 0.1) 0%, transparent 70%);
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/30 selection:text-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-slate-950/60 backdrop-blur-3xl shadow-[0_0_40px_rgba(153,247,255,0.08)]">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-cyan-300 font-headline">Celestial Voyager</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-headline tracking-tight text-cyan-300 font-bold border-b-2 border-cyan-300 pb-1" href="#">Home</a>
+<a class="font-headline tracking-tight text-slate-400 hover:text-cyan-100 transition-colors" href="#">Features</a>
+<a class="font-headline tracking-tight text-slate-400 hover:text-cyan-100 transition-colors" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="hidden md:block font-headline text-slate-400 hover:text-cyan-100 transition-colors">Login</button>
+<button class="bg-primary hover:bg-cyan-400/10 hover:scale-[1.02] active:scale-95 transition-all text-on-primary font-headline font-bold px-6 py-2.5 rounded-full shadow-[0_0_20px_rgba(153,247,255,0.2)]">
+                    Start Planning
+                </button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden hero-gradient">
+<!-- Decorative Elements -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-secondary/10 blur-[120px] rounded-full"></div>
+<div class="max-w-7xl mx-auto px-8 w-full relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="flex flex-col items-start gap-8">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-highest/50 border border-outline-variant/20 backdrop-blur-md">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-xs font-label uppercase tracking-widest text-on-surface-variant font-semibold">AI-Powered Travel Optimization</span>
+</div>
+<h1 class="font-headline text-6xl md:text-8xl font-bold tracking-tighter leading-[0.95] text-on-surface">
+                        Plan Your Perfect <span class="text-transparent bg-clip-text bg-gradient-to-br from-primary via-tertiary to-secondary">Trip with AI</span>
+</h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-xl leading-relaxed">
+                        Optimize travel based on budget, time, and preferences with the world's most advanced ethereal navigator.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<button class="group relative px-10 py-5 rounded-xl font-headline font-bold text-lg bg-surface-variant/60 backdrop-blur-2xl overflow-hidden hover:scale-[1.02] active:scale-95 transition-all">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-20 group-hover:opacity-40 transition-opacity"></div>
+<div class="relative flex items-center gap-3 text-primary">
+                                Start Planning <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</button>
+<button class="px-10 py-5 rounded-xl font-headline font-bold text-lg text-on-surface hover:bg-surface-container-high transition-colors">
+                            Explore Destinations
+                        </button>
+</div>
+</div>
+<div class="relative hidden lg:block">
+<!-- Asymmetric Composition Main Card -->
+<div class="relative z-20 w-full aspect-square rounded-xl overflow-hidden bg-surface-container-low shadow-2xl">
+<img alt="Luxury travel destination" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700" data-alt="cinematic aerial view of a futuristic glass villa over clear turquoise water in a tropical paradise at twilight with warm interior lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6XBBH6Y7prpNasgjuDRotDlvK3HcFNI37VFn1L4YXYEc4eJXRb4cvyAnAQW_uwnblgqNNA4JsbwHnDVin3Z-C5jsaVDFSlsyrP1neMbk1C-eDRwNZmVilUXDlOKP0Vz4zslfKNJHNMVeJc75lV-O_WNEXM1mXc63Xd1BtPyWe8jj8JTcA7bEG0QPYaLYPdHt1Cu2AMoyToFIffdiMmuMQsbi0Y1_2Sj5HfPvMaQR-Q0SnM9Axrc2W8W7_MpdbUaJG7rSoKfX7EKxa"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<!-- Floating Glass UI Elements -->
+<div class="absolute bottom-8 left-8 right-8 p-6 rounded-lg bg-surface-variant/60 backdrop-blur-2xl shadow-[0_0_40px_rgba(153,247,255,0.1)]">
+<div class="flex justify-between items-center mb-4">
+<div class="font-headline font-bold text-xl text-primary">Aura Peninsula</div>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label font-bold text-on-surface">4.9</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-high/40 p-3 rounded-lg flex flex-col gap-1">
+<span class="text-[10px] font-label uppercase text-on-surface-variant">Duration</span>
+<span class="text-sm font-bold text-on-surface">5 Days</span>
+</div>
+<div class="bg-surface-container-high/40 p-3 rounded-lg flex flex-col gap-1">
+<span class="text-[10px] font-label uppercase text-on-surface-variant">Budget</span>
+<span class="text-sm font-bold text-on-surface">$2,400</span>
+</div>
+<div class="bg-surface-container-high/40 p-3 rounded-lg flex flex-col gap-1">
+<span class="text-[10px] font-label uppercase text-on-surface-variant">Vibe</span>
+<span class="text-sm font-bold text-on-surface">Serene</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Floating Card -->
+<div class="absolute -top-12 -right-12 z-30 p-6 rounded-lg bg-surface-container-high/80 backdrop-blur-xl shadow-xl border border-outline-variant/10 max-w-[200px]">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-on-secondary-container">psychology</span>
+</div>
+<span class="text-xs font-label font-bold text-secondary">AI Prediction</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Highly compatible with your preference for modern architecture and coastal views.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Features Section -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-16">
+<h2 class="font-headline text-4xl font-bold text-on-surface mb-4">Precision Planning</h2>
+<p class="text-on-surface-variant max-w-2xl">The Voyager leverages deep-learning constraints to deliver itineraries that don't just work—they inspire.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
+<!-- Large Feature Card -->
+<div class="md:col-span-2 md:row-span-2 rounded-xl bg-surface-container p-10 flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10 max-w-sm">
+<span class="material-symbols-outlined text-4xl text-primary mb-6" style="font-variation-settings: 'FILL' 1;">landscape</span>
+<h3 class="font-headline text-3xl font-bold text-on-surface mb-4">Optimized Itineraries</h3>
+<p class="text-on-surface-variant text-lg">Our AI considers travel times, opening hours, and real-world traffic to weave a seamless narrative through your destination.</p>
+</div>
+<!-- Background Glow Path -->
+<div class="absolute top-0 right-0 w-full h-full opacity-20 pointer-events-none">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M100,20 Q80,50 100,80" fill="none" stroke="#99f7ff" stroke-dasharray="2,2" stroke-width="0.5"></path>
+</svg>
+</div>
+</div>
+<!-- Medium Cards -->
+<div class="rounded-xl bg-surface-container-high p-8 flex flex-col justify-end group hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-secondary text-3xl mb-auto">payments</span>
+<h4 class="font-headline text-xl font-bold text-on-surface">Budget Control</h4>
+<p class="text-on-surface-variant text-sm mt-2">Dynamic cost estimation that adapts as you tweak your preferences in real-time.</p>
+</div>
+<div class="rounded-xl bg-surface-container-high p-8 flex flex-col justify-end group hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-tertiary text-3xl mb-auto">schedule</span>
+<h4 class="font-headline text-xl font-bold text-on-surface">Time Management</h4>
+<p class="text-on-surface-variant text-sm mt-2">Maximizing your experience by grouping nearby attractions and suggesting the best times to visit.</p>
+</div>
+<div class="md:col-span-3 rounded-xl bg-gradient-to-r from-surface-container to-surface-container-high p-8 flex flex-col md:flex-row items-center justify-between gap-8 border-l-4 border-primary">
+<div class="max-w-lg">
+<h4 class="font-headline text-2xl font-bold text-on-surface mb-2">Ready to discover your next chapter?</h4>
+<p class="text-on-surface-variant">The AI is currently analyzing thousands of routes. Your perfect trip is just a click away.</p>
+</div>
+<button class="whitespace-nowrap px-8 py-4 rounded-xl bg-primary text-on-primary font-headline font-bold shadow-lg hover:scale-105 transition-transform">
+                            Generate My Plan
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Constraint Input Preview -->
+<section class="py-24 relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div>
+<h2 class="font-headline text-4xl font-bold text-on-surface mb-6">Master the Constraints</h2>
+<p class="text-on-surface-variant text-lg mb-10 leading-relaxed">
+                            Fine-tune every aspect of your journey with surgical precision. Our fluid interface allows you to dial in your budget, pace, and interests effortlessly.
+                        </p>
+<div class="space-y-12">
+<!-- Slider Example -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="font-headline font-bold text-on-surface">Adventure Level</label>
+<span class="font-label text-primary font-bold">Intense</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full relative">
+<div class="absolute h-full w-[85%] bg-gradient-to-r from-secondary to-primary rounded-full"></div>
+<div class="absolute top-1/2 left-[85%] -translate-y-1/2 -translate-x-1/2 w-6 h-6 bg-primary rounded-full shadow-[0_0_15px_rgba(153,247,255,0.8)] border-4 border-white/20"></div>
+</div>
+</div>
+<!-- Chip Example -->
+<div class="space-y-4">
+<label class="font-headline font-bold text-on-surface">Preferred Atmospheres</label>
+<div class="flex flex-wrap gap-3">
+<div class="px-6 py-2 rounded-full bg-secondary-container text-on-secondary-container text-sm font-bold shadow-[0_0_15px_rgba(172,137,255,0.3)]">Neon City</div>
+<div class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant text-sm font-medium hover:scale-105 transition-transform cursor-pointer">Deep Nature</div>
+<div class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant text-sm font-medium hover:scale-105 transition-transform cursor-pointer">Historic Ruins</div>
+<div class="px-6 py-2 rounded-full bg-surface-container-low text-on-surface-variant text-sm font-medium hover:scale-105 transition-transform cursor-pointer">Modernist</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="rounded-xl overflow-hidden bg-surface-container shadow-2xl relative z-10">
+<img alt="Mountain landscape" class="w-full aspect-[4/5] object-cover opacity-60" data-alt="misty morning lake surrounded by dense evergreen forest and dramatic snow-capped peaks in the distance with soft diffused light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIHFTWDZjdccjGozEyiVq4M7e7LKyR9HH98rRblFu_1_MsnXQLJtykBj1v7Ykp1hab7lfQHIQk1nT5GENB5pJsT9y9wMM6fvJaKgrsUqX2yNpKJ4bh7mYmeuYSZSKwGz9oZl6Cp4zr_4nDD6MLG3FBG1yxWLYt5MI5vj8G-Ugtfvp6KwA11doW9sDC11grt9hJizr0m53jsIRieH6ShK1wNC9xsFdRo4CuxVdcyu14Xd-_DSAJ-zkw6aUJtlB-5Z8PRYzRcOsrzLji"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<!-- Timeline UI Overlay -->
+<div class="absolute top-10 left-10 right-10 space-y-6">
+<div class="p-6 rounded-lg bg-surface-variant/80 backdrop-blur-xl border border-outline-variant/10 transform -rotate-2">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">bedtime</span>
+</div>
+<div>
+<div class="text-xs font-label text-primary font-bold">DAY 03 - 22:00</div>
+<div class="font-headline font-bold text-on-surface">Stargazing Retreat</div>
+</div>
+</div>
+</div>
+<div class="p-6 rounded-lg bg-surface-variant/80 backdrop-blur-xl border border-outline-variant/10 transform translate-x-12 rotate-1">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">restaurant</span>
+</div>
+<div>
+<div class="text-xs font-label text-tertiary font-bold">DAY 04 - 12:30</div>
+<div class="font-headline font-bold text-on-surface">Alpine Bistro</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Backdrop Glow -->
+<div class="absolute -inset-10 bg-primary/5 blur-[100px] -z-10"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Final Section -->
+<section class="py-32 text-center relative overflow-hidden">
+<div class="max-w-4xl mx-auto px-8 relative z-10">
+<h2 class="font-headline text-5xl md:text-7xl font-bold text-on-surface mb-8 tracking-tighter">Your Odyssey Awaits.</h2>
+<p class="text-xl text-on-surface-variant mb-12">Join 20,000+ travelers exploring the world through the lens of artificial intelligence.</p>
+<button class="bg-primary hover:bg-primary-container text-on-primary font-headline font-bold px-12 py-6 rounded-xl text-xl shadow-[0_20px_40px_rgba(0,170,179,0.3)] hover:shadow-[0_20px_60px_rgba(0,170,179,0.5)] transition-all transform hover:-translate-y-1">
+                    Start Planning Your Trip
+                </button>
+</div>
+<!-- Animated Background Glows -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full -z-10 opacity-30">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-950 py-12">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-space-grotesk font-bold text-cyan-300 text-xl tracking-tight">Celestial Voyager</span>
+<p class="font-manrope text-sm text-slate-400">© 2024 Celestial Voyager. AI-Driven Exploration.</p>
+</div>
+<div class="flex items-center gap-12">
+<a class="font-manrope text-sm text-slate-500 hover:text-cyan-300 transition-colors" href="#">Privacy Policy</a>
+<a class="font-manrope text-sm text-slate-500 hover:text-cyan-300 transition-colors" href="#">Terms of Service</a>
+<a class="font-manrope text-sm text-slate-500 hover:text-cyan-300 transition-colors" href="#">Support</a>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-slate-500 hover:text-cyan-300 transition-colors" href="#">
+<span class="material-symbols-outlined">language</span>
+</a>
+<a class="text-slate-500 hover:text-cyan-300 transition-colors" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+</div>
+</div>
+</footer>
+</body></html>

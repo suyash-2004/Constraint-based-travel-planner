@@ -1,0 +1,60 @@
+{
+  "routes": {
+    "bangalore-goa": [
+      { "mode": "flight", "cost": 4500, "timeMinutes": 60, "description": "Direct flight from Kempegowda Airport to Goa's Manohar Airport" },
+      { "mode": "train", "cost": 800, "timeMinutes": 720, "description": "Overnight train via Karnataka Express (Sleeper)" },
+      { "mode": "bus", "cost": 600, "timeMinutes": 600, "description": "Overnight Volvo AC sleeper bus" }
+    ],
+    "mumbai-goa": [
+      { "mode": "flight", "cost": 3200, "timeMinutes": 55, "description": "Direct flight from Mumbai to Goa International Airport" },
+      { "mode": "train", "cost": 600, "timeMinutes": 480, "description": "Konkan Railway — scenic coastal route" },
+      { "mode": "bus", "cost": 700, "timeMinutes": 540, "description": "Overnight Volvo AC sleeper bus via NH66" }
+    ],
+    "delhi-goa": [
+      { "mode": "flight", "cost": 5500, "timeMinutes": 130, "description": "Direct flight from Delhi to Goa" },
+      { "mode": "train", "cost": 1200, "timeMinutes": 1680, "description": "Rajdhani Express — 28 hours" }
+    ],
+    "delhi-jaipur": [
+      { "mode": "train", "cost": 300, "timeMinutes": 285, "description": "Shatabdi Express — fastest train to Pink City" },
+      { "mode": "bus", "cost": 250, "timeMinutes": 270, "description": "AC Volvo bus via NH48" },
+      { "mode": "car", "cost": 2000, "timeMinutes": 270, "description": "Self-drive or hired cab via NH48 (~280km)" },
+      { "mode": "flight", "cost": 3500, "timeMinutes": 60, "description": "Direct flight (though the journey time with airport makes train faster)" }
+    ],
+    "mumbai-jaipur": [
+      { "mode": "flight", "cost": 4000, "timeMinutes": 90, "description": "Direct flight Mumbai to Jaipur" },
+      { "mode": "train", "cost": 900, "timeMinutes": 1020, "description": "Ajmer Shatabdi or Mandore Express" }
+    ],
+    "delhi-manali": [
+      { "mode": "bus", "cost": 800, "timeMinutes": 780, "description": "Overnight Volvo AC sleeper bus from Kashmere Gate ISBT" },
+      { "mode": "car", "cost": 4000, "timeMinutes": 660, "description": "Hired taxi via Chandigarh and Kiratpur (~570km)" },
+      { "mode": "flight", "cost": 6500, "timeMinutes": 90, "description": "Fly to Bhuntar (Kullu) Airport + 2hr taxi to Manali" }
+    ],
+    "chandigarh-manali": [
+      { "mode": "bus", "cost": 400, "timeMinutes": 420, "description": "HRTC Volvo overnight bus" },
+      { "mode": "car", "cost": 2200, "timeMinutes": 360, "description": "Hired cab via Kiratpur Sahib (~310km)" }
+    ],
+    "bangalore-kerala": [
+      { "mode": "flight", "cost": 3800, "timeMinutes": 75, "description": "Direct flight to Cochin International Airport" },
+      { "mode": "train", "cost": 700, "timeMinutes": 720, "description": "Kerala Express overnight" }
+    ],
+    "mumbai-kerala": [
+      { "mode": "flight", "cost": 4200, "timeMinutes": 100, "description": "Direct flight to Kochi or Thiruvananthapuram" },
+      { "mode": "train", "cost": 1100, "timeMinutes": 1200, "description": "Netravati Express or Mangala Express" }
+    ],
+    "delhi-mumbai": [
+      { "mode": "flight", "cost": 4500, "timeMinutes": 120, "description": "Frequent direct flights from IGI to CSIA" },
+      { "mode": "train", "cost": 1500, "timeMinutes": 960, "description": "Rajdhani Express — 16 hours" }
+    ],
+    "bangalore-mumbai": [
+      { "mode": "flight", "cost": 3500, "timeMinutes": 100, "description": "Direct flights from Kempegowda to CSIA" },
+      { "mode": "train", "cost": 900, "timeMinutes": 1080, "description": "Udyan Express — 18 hours" }
+    ]
+  },
+  "local_transport": {
+    "goa": { "autoPerKm": 15, "cabBase": 100, "bikeRental": 400, "scooterRental": 350 },
+    "jaipur": { "autoPerKm": 12, "cabBase": 80, "bikeRental": 300, "cycleRickshaw": 50 },
+    "manali": { "taxiPerDay": 1500, "bikeRental": 600, "autoPerKm": 20 },
+    "kerala": { "autoPerKm": 14, "cabBase": 80, "houseboat": 5000, "ferryPerTrip": 100 },
+    "mumbai": { "autoPerKm": 15, "cabBase": 100, "localTrain": 30, "metroPerTrip": 40 }
+  }
+}
